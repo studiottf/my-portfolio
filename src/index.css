@@ -1,0 +1,87 @@
+/* 컬러 팔레트 디자인 시스템.md 기반 CSS 변수 */
+:root {
+  /* Primary Colors */
+  --color-primary: #131921;
+  --color-primary-light: #232F3E;
+  --color-primary-dark: #0F1111;
+
+  /* Secondary Colors */
+  --color-secondary: #7B2CBF;
+  --color-accent: #FF9900;
+
+  /* Background Colors */
+  --color-bg-primary: #FFFFFF;
+  --color-bg-secondary: #EAEDED;
+
+  /* Text Colors */
+  --color-text-primary: #0F1111;
+  --color-text-secondary: #565959;
+  --color-text-muted: #94A3B8;
+
+  /* Interactive Colors */
+  --color-button-primary: #FEBD69;
+  --color-button-hover: #F3A847;
+  --color-link: #007185;
+  --color-link-hover: #C7511F;
+
+  color-scheme: light dark;
+}
+
+:root[data-theme="dark"] {
+  --color-bg-primary: #0F1111;
+  --color-bg-secondary: #1A2029;
+
+  --color-text-primary: #F0F2F2;
+  --color-text-secondary: #C7C7C7;
+  --color-text-muted: #6B7280;
+
+  --color-primary: #232F3E;
+  --color-primary-light: #37475A;
+
+  --color-accent: #FFA733;
+  --color-link: #4DB8CC;
+  --color-link-hover: #FF8A5C;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg-primary: #0F1111;
+    --color-bg-secondary: #1A2029;
+
+    --color-text-primary: #F0F2F2;
+    --color-text-secondary: #C7C7C7;
+    --color-text-muted: #6B7280;
+
+    --color-primary: #232F3E;
+    --color-primary-light: #37475A;
+
+    --color-accent: #FFA733;
+    --color-link: #4DB8CC;
+    --color-link-hover: #FF8A5C;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: "Noto Sans KR", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+a {
+  color: var(--color-link);
+}
+
+a:hover {
+  color: var(--color-link-hover);
+}
+
+#root {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
